@@ -552,7 +552,7 @@ describe("evaluate", () => {
     );
   }, 200);
 
-  describe("sin and cos", () => {
+  describe("sin, cos, tan", () => {
     it("should handle sin function", () => {
       expect(calculate("sin(1)", { maxDecimals: 50 })).toBe(
         "0.84147098480789650665250232163029899962256306079837",
@@ -603,6 +603,32 @@ describe("evaluate", () => {
         "-0.9117339147869650978937173178054318452504",
       );
       expect(calculate("cos(.1pi)")).toBe("0.951056516295153572116439333379");
+    }, 200);
+
+    it("should handle tan function", () => {
+      expect(calculate("tan(1)", { maxDecimals: 50 })).toBe(
+        "1.55740772465490223050697480745836017308725077238152",
+      );
+      expect(calculate("tan(1/2)", { maxDecimals: 50 })).toBe(
+        "0.54630248984379051325517946578028538329755172017979",
+      );
+      expect(calculate("tan(-1)", { maxDecimals: 50 })).toBe(
+        "-1.55740772465490223050697480745836017308725077238152",
+      );
+
+      expect(calculate("tan(-pi)")).toBe("0");
+      expect(() => calculate("tan(-pi/2)")).toThrow(DivisionByZeroError);
+      expect(calculate("tan(0)")).toBe("0");
+      expect(() => calculate("tan(pi/2)")).toThrow(DivisionByZeroError);
+      expect(calculate("tan(pi)")).toBe("0");
+      expect(() => calculate("tan(3pi/2)")).toThrow(DivisionByZeroError);
+      expect(calculate("tan(2pi)")).toBe("0");
+      expect(calculate("tan(1e100pi)")).toBe("0");
+
+      expect(calculate("tan(e)", { maxDecimals: 40 })).toBe(
+        "-0.4505495340698074957106341777012792944396",
+      );
+      expect(calculate("tan(.1pi)")).toBe("0.324919696232906326155871412215");
     }, 200);
   });
 

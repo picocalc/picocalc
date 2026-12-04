@@ -18,7 +18,8 @@ type FnName =
   | "floor"
   | "ln"
   | "sin"
-  | "sqrt";
+  | "sqrt"
+  | "tan";
 
 const KNOWN_FUNCTIONS = new Set<FnName>([
   "abs",
@@ -31,6 +32,7 @@ const KNOWN_FUNCTIONS = new Set<FnName>([
   "ln",
   "sin",
   "sqrt",
+  "tan",
 ]);
 
 function isKnownFunctionName(name: string): name is FnName {
