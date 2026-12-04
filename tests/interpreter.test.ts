@@ -552,7 +552,7 @@ describe("evaluate", () => {
     );
   }, 200);
 
-  describe("sin,  cos, tan", () => {
+  describe("sin, cos, tan", () => {
     it("should handle sin function", () => {
       expect(calculate("sin(1)", { maxDecimals: 50 })).toBe(
         "0.84147098480789650665250232163029899962256306079837",
