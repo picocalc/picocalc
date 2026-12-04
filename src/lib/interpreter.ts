@@ -155,6 +155,10 @@ export function evaluate(
           values.push(cos(right, maxDecimals));
           return;
         }
+        case "tan": {
+          values.push(divide(sin(right, maxDecimals), cos(right, maxDecimals)));
+          return;
+        }
       }
 
       id satisfies never;
