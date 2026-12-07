@@ -550,6 +550,12 @@ describe("evaluate", () => {
     expect(calculate("exp(pi)", { maxDecimals: 110 })).toBe(
       EXP_PI_TO_110_DECIMALS,
     );
+    expect(calculate("exp(0.1234)", { maxDecimals: 40 })).toBe(
+      "1.1313368651986859690474392515402783134105",
+    );
+    expect(calculate("exp(ln(2))")).toBe("2");
+    expect(calculate("exp(1/1000)")).toBe("1.001000500166708341668055753993");
+    expect(calculate("exp(1/1000)", { format: "precise" })).toBe("e^(1/1000)");
   }, 200);
 
   describe("sin, cos, tan", () => {
