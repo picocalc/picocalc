@@ -1,10 +1,13 @@
 import { DivisionByZeroError } from "#lib/errors";
+import { MAX_EXACT_ROOT_DEGREE } from "#lib/options";
 import type { NormalValue } from "#lib/types";
 
 import { getConst, ZERO } from "./constants";
 import { gcd } from "./gcd";
+import { ln } from "./ln";
 import { multiply } from "./multiply";
 import { nthRoot } from "./nthroot";
+import { rawExp } from "./raw-exp";
 
 /**
  * Reduces a fraction to its simplest form.
@@ -33,6 +36,14 @@ function toSimpleFraction(val: NormalValue, maxDecimals?: number): NormalValue {
   const c = getConst(val.c, maxDecimals);
   const expN = val.e?.n ?? 1n;
   const expD = val.e?.d ?? 1n;
+
+  if (expD > MAX_EXACT_ROOT_DEGREE) {
+    // c^(n/d) = exp(ln(c) * n/d)
+    const lnBase = ln(c, maxDecimals);
+    const exponent = multiply(lnBase, { n: expN, d: expD }, maxDecimals);
+    const poweredConstant = rawExp(exponent, maxDecimals);
+    return multiply(poweredConstant, { n: val.n, d: val.d }, maxDecimals);
+  }
 
   const absExpN = expN < 0 ? -expN : expN;
 
